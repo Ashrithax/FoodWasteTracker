@@ -49,7 +49,7 @@ INSERT INTO ingredients(name, unit, min_stock) VALUES
  ('Tomat','kg',3), ('Bawang Merah','kg',2), ('Tahu','pcs',20);
 
 INSERT INTO suppliers(name, phone) VALUES
- ('UD Maju Jaya','0812-1111-2222'), ('Toko Sembako Barokah','0813-3333-4444'), ('Pasar Tani Segar','0857-5555-6666');
+ ('UD Maju Jaya','DEMO-001'), ('Toko Sembako Barokah','DEMO-002'), ('Pasar Tani Segar','DEMO-003');
 
 INSERT INTO batches(ingredient_id, supplier_id, qty_remaining, unit_cost, expiry_date) VALUES
  (2,1, 8,   38000, DATE_ADD(CURDATE(), INTERVAL 1 DAY)),    -- 1 Ayam, hampir expired

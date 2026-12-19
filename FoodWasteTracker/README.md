@@ -12,13 +12,12 @@
 
 </div>
 
-## Informasi Mahasiswa
+## Identitas Mahasiswa
 
-| Keterangan | Detail |
+| Informasi | Detail |
 |---|---|
-| **Nama** | **NI PUTU AYU DIAN SULASTRI** |
-| **NIM** | **F1D02510021** |
-
+| Nama | **NI PUTU AYU DIAN SULASTRI** |
+| NIM | F1D02510021 |
 
 ## Tentang Proyek
 
@@ -92,7 +91,7 @@ FoodWasteTracker/
 │   │   ├── util/                # Koneksi, thread, dan helper
 │   │   ├── DaoDemo.java         # Demo FEFO dan rollback
 │   │   └── Main.java            # Entry point aplikasi
-│   └── screenshot-tampilan/     # Dokumentasi screenshot aplikasi
+│   └── SCREENSHOT TAMPILAN/     # Dokumentasi screenshot aplikasi
 ├── config.properties.example
 └── README.md
 ```
@@ -107,11 +106,6 @@ FoodWasteTracker/
 ### Bahan Baku
 <p align="center">
   <img src="src/SCREENSHOT%20TAMPILAN/BAHAN%20BAKU.jpeg" alt="Bahan Baku" width="800">
-</p>
-
-### Suppliers
-<p align="center">
-  <img src="src/SCREENSHOT%20TAMPILAN/SUPPLIERS.jpeg" alt="Suppliers" width="800">
 </p>
 
 ### Barang Masuk
@@ -201,4 +195,3 @@ java -cp "out:lib/*" com.foodwaste.Main
 5. Ekspor laporan ke CSV.
 
 Database contoh dapat dipulihkan dengan mengimpor ulang `sql/schema.sql`. Proses ini akan menghapus data demo sebelumnya.
-
