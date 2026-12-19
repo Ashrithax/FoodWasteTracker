@@ -1,0 +1,6 @@
+# Salin menjadi config.properties (JANGAN di-commit, sudah ada di .gitignore)
+db.url=jdbc:mysql://127.0.0.1:3306/foodwaste_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Makassar
+db.user=root
+db.password=
+# Jeda buatan (ms) di background thread supaya efek "Saving…" terlihat saat demo. Set 0 untuk mematikan.
+demo.delay.ms=1200

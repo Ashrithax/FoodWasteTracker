@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Run FoodWasteTracker",
+      "request": "launch",
+      "mainClass": "com.foodwaste.Main",
+      "cwd": "${workspaceFolder}/FoodWasteTracker",
+      "classPaths": [
+        "${workspaceFolder}/FoodWasteTracker/out",
+        "${workspaceFolder}/FoodWasteTracker/lib/*"
+      ]
+    }
+  ]
+}

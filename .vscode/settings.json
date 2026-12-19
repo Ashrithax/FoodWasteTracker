@@ -1,0 +1,12 @@
+{
+  "java.project.sourcePaths": ["FoodWasteTracker/src"],
+  "java.project.outputPath": "FoodWasteTracker/out",
+  "java.project.referencedLibraries": ["FoodWasteTracker/lib/**/*.jar"],
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-26",
+      "path": "C:\\Program Files\\Java\\jdk-26.0.2.1",
+      "default": true
+    }
+  ]
+}

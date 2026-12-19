@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="405" viewBox="0 0 720 405" role="img" aria-labelledby="title desc">
+  <title id="title">Screenshot Barang Masuk</title>
+  <desc id="desc">Placeholder untuk screenshot halaman Barang Masuk FoodWasteTracker.</desc>
+  <rect width="720" height="405" rx="18" fill="#f5f5f7"/>
+  <rect x="1" y="1" width="718" height="403" rx="17" fill="none" stroke="#dedee3" stroke-width="2"/>
+  <rect x="1" y="1" width="718" height="42" rx="17" fill="#ffffff"/>
+  <path d="M1 27v16h718V27" fill="#ffffff"/>
+  <circle cx="25" cy="22" r="6" fill="#ff6058"/>
+  <circle cx="45" cy="22" r="6" fill="#ffbd2e"/>
+  <circle cx="65" cy="22" r="6" fill="#28c840"/>
+  <text x="360" y="27" text-anchor="middle" fill="#626269" font-family="Segoe UI,Arial,sans-serif" font-size="13" font-weight="600">FoodWasteTracker</text>
+  <rect x="28" y="69" width="664" height="302" rx="14" fill="#fff" stroke="#e5e5ea"/>
+  <rect x="48" y="91" width="48" height="48" rx="14" fill="#eaf3ff"/>
+  <path d="M61 112h22M72 101v22" stroke="#007aff" stroke-width="3" stroke-linecap="round"/>
+  <text x="112" y="111" fill="#1c1c1e" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="700">Screenshot Barang Masuk</text>
+  <text x="112" y="134" fill="#636366" font-family="Segoe UI,Arial,sans-serif" font-size="13">Ganti gambar ini dengan tangkapan layar aplikasi yang terbaru.</text>
+  <rect x="49" y="166" width="622" height="174" rx="12" fill="#fafafd" stroke="#c9c9d1" stroke-width="2" stroke-dasharray="8 7"/>
+  <rect x="326" y="218" width="68" height="52" rx="10" fill="none" stroke="#8e8e93" stroke-width="3"/>
+  <circle cx="360" cy="244" r="13" fill="none" stroke="#8e8e93" stroke-width="3"/>
+  <path d="M341 218l6-9h26l6 9" fill="none" stroke="#8e8e93" stroke-width="3" stroke-linejoin="round"/>
+  <text x="360" y="299" text-anchor="middle" fill="#636366" font-family="Segoe UI,Arial,sans-serif" font-size="14">Letakkan screenshot Barang Masuk di sini</text>
+</svg>
