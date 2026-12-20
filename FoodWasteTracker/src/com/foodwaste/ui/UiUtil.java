@@ -43,7 +43,7 @@ final class UiUtil {
         };
     }
 
-    /** Baca angka dari textfield; null jika tidak valid (status diisi pesan error). */
+
     static Double number(JTextField f, String field, JLabel status) {
         try {
             return Double.parseDouble(f.getText().trim().replace(',', '.'));

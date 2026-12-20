@@ -13,7 +13,7 @@ import java.util.List;
 
 public class IngredientDAO {
 
-    /** totalStock = hanya batch yang belum expired (stok layak pakai). */
+
     private static final String SELECT_ALL =
             "SELECT i.id, i.name, i.unit, i.min_stock, COALESCE(SUM(b.qty_remaining), 0) AS total "
           + "FROM ingredients i LEFT JOIN batches b ON b.ingredient_id = i.id AND b.expiry_date >= CURDATE() "

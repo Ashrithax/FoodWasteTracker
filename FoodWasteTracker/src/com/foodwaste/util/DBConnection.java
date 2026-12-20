@@ -8,7 +8,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
-/** Satu-satunya tempat membuat koneksi JDBC. Konfigurasi dibaca dari config.properties. */
+
 public final class DBConnection {
     private static final Properties P = new Properties();
 

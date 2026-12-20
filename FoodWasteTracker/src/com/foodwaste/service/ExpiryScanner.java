@@ -12,7 +12,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
-/** Thread latar belakang yang memindai batch hampir/sudah expired secara berkala. */
+
 public class ExpiryScanner {
     public static final int WARNING_DAYS = 3;
 
@@ -22,11 +22,11 @@ public class ExpiryScanner {
     private final IngredientDAO ingredientDAO = new IngredientDAO();
     private final ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor(r -> {
         Thread t = new Thread(r, "expiry-scanner");
-        t.setDaemon(true);                      // otomatis berhenti saat aplikasi ditutup
+        t.setDaemon(true);
         return t;
     });
 
-    /** Dipanggil di thread background (jangan sentuh Swing di sini). */
+
     public Snapshot scanNow() throws SQLException {
         List<Batch> alerts = batchDAO.findAlerts(WARNING_DAYS);
         int expired = (int) alerts.stream().filter(b -> b.daysLeft() < 0).count();
@@ -38,9 +38,9 @@ public class ExpiryScanner {
     public void start(int periodSeconds, Consumer<Snapshot> onResult, Consumer<Exception> onError) {
         scheduler.scheduleAtFixedRate(() -> {
             try {
-                Snapshot s = scanNow();                                   // DB di background thread
-                SwingUtilities.invokeLater(() -> onResult.accept(s));     // UI di EDT
-            } catch (Exception e) {                                       // jangan sampai scheduler mati
+                Snapshot s = scanNow();
+                SwingUtilities.invokeLater(() -> onResult.accept(s));
+            } catch (Exception e) {
                 SwingUtilities.invokeLater(() -> onError.accept(e));
             }
         }, 0, periodSeconds, TimeUnit.SECONDS);

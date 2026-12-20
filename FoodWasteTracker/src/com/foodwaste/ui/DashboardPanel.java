@@ -56,7 +56,7 @@ public class DashboardPanel extends JPanel implements Refreshable {
         btnScan.addActionListener(e ->
                 Async.run(btnScan, status, "Scanning…", scanner::scanNow, this::apply, "Scan selesai ✓"));
 
-        // Thread terjadwal: scan otomatis tiap 30 detik, hasilnya masuk ke GUI lewat invokeLater
+
         scanner.start(30, this::apply, ex -> {
             status.setForeground(new Color(180, 0, 0));
             status.setText("Error: " + ex.getMessage());

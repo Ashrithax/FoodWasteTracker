@@ -5,7 +5,7 @@ import com.foodwaste.dao.InsufficientStockException;
 import com.foodwaste.dao.UsageDAO;
 import com.foodwaste.model.Batch;
 
-/** Demo konsol tanpa GUI: membuktikan FEFO + commit + rollback. Jalankan setelah schema.sql di-import. */
+
 public class DaoDemo {
     public static void main(String[] args) throws Exception {
         BatchDAO batches = new BatchDAO();

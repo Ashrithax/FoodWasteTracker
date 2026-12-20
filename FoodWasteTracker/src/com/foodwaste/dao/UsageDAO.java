@@ -15,14 +15,14 @@ public class UsageDAO {
 
     private record Row(int batchId, double qty, double cost) { }
 
-    /**
-     * PEMAKAIAN FEFO (First Expired, First Out) dalam SATU TRANSAKSI.
-     * Ambil dari batch yang paling dekat expired; kalau kurang lanjut ke batch berikutnya.
-     * Jika total stok tidak cukup -> seluruh perubahan di-rollback (tidak ada stok yang berkurang).
-     *
-     * reason COOKING/DONATED hanya boleh memakai batch yang belum expired.
-     * reason WASTE boleh membuang batch apa pun (termasuk yang sudah expired).
-     */
+
+
+
+
+
+
+
+
     public void useStock(int ingredientId, double qty, String reason)
             throws SQLException, InsufficientStockException {
         if (qty <= 0) throw new IllegalArgumentException("Jumlah harus lebih dari 0");
@@ -31,12 +31,12 @@ public class UsageDAO {
         String select = "SELECT id, qty_remaining, unit_cost FROM batches "
                 + "WHERE ingredient_id = ? AND qty_remaining > 0 "
                 + (allowExpired ? "" : "AND expiry_date >= CURDATE() ")
-                + "ORDER BY expiry_date ASC, id ASC FOR UPDATE";   // FOR UPDATE = kunci baris agar aman
+                + "ORDER BY expiry_date ASC, id ASC FOR UPDATE";
         String updBatch = "UPDATE batches SET qty_remaining = qty_remaining - ? WHERE id = ?";
         String insLog = "INSERT INTO usage_logs(batch_id, qty_used, unit_cost, reason) VALUES(?, ?, ?, ?)";
 
         try (Connection con = DBConnection.get()) {
-            con.setAutoCommit(false);                              // ---- BEGIN TRANSACTION ----
+            con.setAutoCommit(false);
             try {
                 List<Row> rows = new ArrayList<>();
                 try (PreparedStatement ps = con.prepareStatement(select)) {
@@ -69,14 +69,14 @@ public class UsageDAO {
                 }
 
                 if (need > 1e-9) {
-                    // Stok total kurang -> lempar exception, catch di bawah akan rollback semuanya
+
                     throw new InsufficientStockException(String.format(
                             "Stok tidak cukup. Diminta %.2f, tersedia %.2f. Transaksi dibatalkan (rollback).",
                             qty, qty - need));
                 }
-                con.commit();                                      // ---- COMMIT ----
+                con.commit();
             } catch (SQLException | InsufficientStockException | RuntimeException e) {
-                con.rollback();                                    // ---- ROLLBACK ----
+                con.rollback();
                 throw e;
             } finally {
                 con.setAutoCommit(true);
@@ -84,7 +84,7 @@ public class UsageDAO {
         }
     }
 
-    /** Buang semua batch yang sudah expired: catat sebagai WASTE lalu nol-kan sisa stoknya (atomic). */
+
     public int writeOffExpired() throws SQLException {
         String select = "SELECT id, qty_remaining, unit_cost FROM batches "
                       + "WHERE expiry_date < CURDATE() AND qty_remaining > 0 FOR UPDATE";
@@ -140,7 +140,7 @@ public class UsageDAO {
         return list;
     }
 
-    /** Laporan kerugian waste per bahan untuk satu bulan, urut dari kerugian terbesar. */
+
     public List<WasteRow> wasteReport(int year, int month) throws SQLException {
         String sql = "SELECT i.name, i.unit, SUM(u.qty_used) AS q, SUM(u.qty_used * u.unit_cost) AS loss "
                    + "FROM usage_logs u JOIN batches b ON b.id = u.batch_id JOIN ingredients i ON i.id = b.ingredient_id "

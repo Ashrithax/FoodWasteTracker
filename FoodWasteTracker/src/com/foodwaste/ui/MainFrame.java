@@ -32,12 +32,12 @@ public class MainFrame extends JFrame {
         tabs.addTab("Pemakaian", new UsagePanel());
         tabs.addTab("Laporan Waste", new ReportPanel());
 
-        // Setiap pindah tab, data tab itu dimuat ulang (di background thread)
+
         tabs.addChangeListener(e -> {
             Component c = tabs.getSelectedComponent();
             if (c instanceof Refreshable r) r.refresh();
         });
-        ((Refreshable) tabs.getComponentAt(1)).refresh();   // pre-load tabel bahan
+        ((Refreshable) tabs.getComponentAt(1)).refresh();
 
         JPanel header = new JPanel(new BorderLayout());
         header.setBackground(Color.WHITE);

@@ -20,7 +20,7 @@ public class BatchDAO {
           + "FROM batches b JOIN ingredients i ON i.id = b.ingredient_id "
           + "LEFT JOIN suppliers s ON s.id = b.supplier_id ";
 
-    /** supplierId boleh null (tanpa supplier). */
+
     public int insert(int ingredientId, Integer supplierId, double qty, double unitCost, LocalDate expiry)
             throws SQLException {
         String sql = "INSERT INTO batches(ingredient_id, supplier_id, qty_remaining, unit_cost, expiry_date) "
@@ -39,12 +39,12 @@ public class BatchDAO {
         }
     }
 
-    /** Batch yang masih punya sisa, urut FEFO (paling dekat expired dulu). */
+
     public List<Batch> findAll() throws SQLException {
         return query(BASE + "WHERE b.qty_remaining > 0 ORDER BY b.expiry_date, b.id", null);
     }
 
-    /** Batch yang sudah expired atau akan expired dalam {@code days} hari ke depan. */
+
     public List<Batch> findAlerts(int days) throws SQLException {
         return query(BASE + "WHERE b.qty_remaining > 0 AND b.expiry_date <= DATE_ADD(CURDATE(), INTERVAL ? DAY) "
                           + "ORDER BY b.expiry_date, b.id", days);
